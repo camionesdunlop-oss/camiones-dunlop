@@ -1,0 +1,22 @@
+name: Importar pagina
+on:
+  push:
+    paths:
+      - '.github/workflows/import.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar e importar la pagina
+        run: |
+          curl -fsSL -o /tmp/site.zip "https://d2ol7oe51mr4n9.cloudfront.net/user_3KHHuWmoMlahKmxOMNZkgHzfNLa/5a099b9a-7398-453e-b929-d203896f2dfd.zip"
+          unzip -o /tmp/site.zip -d .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898296+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Pagina Gomeria Central" || echo "sin cambios"
+          git push
